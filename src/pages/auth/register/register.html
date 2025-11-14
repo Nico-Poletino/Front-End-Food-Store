@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrarse - Food Store</title>
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Creando cuenta...</p>
+        </div>
+
+        <div class="auth-container" id="authContainer">
+            <div class="card" style="max-width: 400px; margin: 2rem auto;">
+                <div class="card-header">
+                    <h2 class="text-center">Crear Cuenta</h2>
+                </div>
+                <div class="card-body">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Nombre Completo</label>
+                            <input type="text" id="name" class="form-control" required>
+                            <div class="invalid-feedback" id="nameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                            <div class="invalid-feedback" id="emailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" id="password" class="form-control" required>
+                            <div class="invalid-feedback" id="passwordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+                            <input type="password" id="confirmPassword" class="form-control" required>
+                            <div class="invalid-feedback" id="confirmPasswordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-success w-100">Crear Cuenta</button>
+                        </div>
+
+                        <div class="text-center">
+                            <p>¿Ya tienes cuenta? <a href="../login/login.html" class="btn btn-primary">Iniciar Sesión</a></p>
+                        </div>
+                    </form>
+
+                    <div id="errorAlert" class="alert alert-danger d-none" role="alert"></div>
+                    <div id="successAlert" class="alert alert-success d-none" role="alert"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="register.ts"></script>
+</body>
+</html>

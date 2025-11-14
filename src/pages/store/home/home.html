@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Store - Inicio</title>
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">🍕 Food Store</a>
+                <nav class="nav">
+                    <a href="#" class="active">Inicio</a>
+                    <a href="../cart/cart.html">Carrito (<span id="cartCount">0</span>)</a>
+                    <a href="../../client/orders/orders.html">Mis Pedidos</a>
+                    <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 2rem;">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label for="categoryFilter" class="form-label">Categoría</label>
+                        <select id="categoryFilter" class="form-control">
+                            <option value="">Todas las categorías</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="searchInput" class="form-label">Buscar productos</label>
+                        <input type="text" id="searchInput" class="form-control" placeholder="Buscar por nombre...">
+                    </div>
+                </div>
+                <div class="grid grid-3 mt-3">
+                    <div class="form-group">
+                        <label for="minPrice" class="form-label">Precio mínimo</label>
+                        <input type="number" id="minPrice" class="form-control" placeholder="0" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="maxPrice" class="form-label">Precio máximo</label>
+                        <input type="number" id="maxPrice" class="form-control" placeholder="1000" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="sortSelect" class="form-label">Ordenar por</label>
+                        <select id="sortSelect" class="form-control">
+                            <option value="az">Nombre (A-Z)</option>
+                            <option value="za">Nombre (Z-A)</option>
+                            <option value="priceAsc">Precio (menor a mayor)</option>
+                            <option value="priceDesc">Precio (mayor a menor)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="text-center mt-3">
+                    <button id="filterBtn" class="btn btn-primary">Filtrar</button>
+                    <button id="clearFiltersBtn" class="btn btn-secondary">Limpiar Filtros</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-2"><strong id="productCount">0</strong> producto(s) encontrados</div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Cargando productos...</p>
+        </div>
+
+        <div id="productsContainer" class="grid grid-3">
+        </div>
+
+        <div id="noProductsMessage" class="text-center d-none">
+            <div class="card">
+                <div class="card-body">
+                    <h3>No se encontraron productos</h3>
+                    <p>Intenta ajustar los filtros de búsqueda</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="home.ts"></script>
+</body>
+</html>

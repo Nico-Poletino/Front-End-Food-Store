@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Food Store</title>
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">🍕 Food Store - Admin</a>
+                <nav class="nav">
+                    <a href="#" class="active">Dashboard</a>
+                    <a href="../categories/categories.html">Categorías</a>
+                    <a href="../products/products.html">Productos</a>
+                    <a href="../orders/orders.html">Pedidos</a>
+                    <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 2rem;">
+        <h1>Panel de Administración</h1>
+        <p class="mb-4">Bienvenido al panel de administración de Food Store</p>
+
+        <div class="grid grid-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 id="totalProducts">-</h3>
+                    <p>Productos</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 id="totalCategories">-</h3>
+                    <p>Categorías</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 id="totalOrders">-</h3>
+                    <p>Pedidos</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 id="totalRevenue">-</h3>
+                    <p>Ingresos</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-2">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Gestión de Productos</h2>
+                </div>
+                <div class="card-body">
+                    <p>Administra el catálogo de productos, precios y disponibilidad.</p>
+                    <a href="../products/products.html" class="btn btn-primary">Gestionar Productos</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Gestión de Categorías</h2>
+                </div>
+                <div class="card-body">
+                    <p>Organiza los productos en categorías para mejor navegación.</p>
+                    <a href="../categories/categories.html" class="btn btn-primary">Gestionar Categorías</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Gestión de Pedidos</h2>
+                </div>
+                <div class="card-body">
+                    <p>Revisa y actualiza el estado de los pedidos de los clientes.</p>
+                    <a href="../orders/orders.html" class="btn btn-primary">Gestionar Pedidos</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Vista de Cliente</h2>
+                </div>
+                <div class="card-body">
+                    <p>Ve la tienda desde la perspectiva del cliente.</p>
+                    <a href="../../store/home/home.html" class="btn btn-secondary">Ver Tienda</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="adminHome.ts"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "food-store",
+  "description": "Trabajo Final - Programación III: Sistema de Gestión de Pedidos de Comida (Food Store). Aplicación web full-stack desarrollada con TypeScript, Vite y Express.js que implementa un sistema completo de gestión de pedidos con roles de usuario, carrito de compras y panel de administración.",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "author": "[Nombre del Estudiante]",
+  "keywords": ["typescript", "vite", "express", "rest-api", "food-store", "e-commerce", "programacion-iii", "trabajo-final"],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "start": "vite",
+    "academic-demo": "echo 'Demostración académica: iniciar Vite y usar backend real en 8080' && npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "typescript": "^5.0.2",
+    "vite": "^4.4.5"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}

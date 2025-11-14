@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Food Store</title>
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="../home/home.html" class="logo">🍕 Food Store</a>
+                <nav class="nav">
+                    <a href="../home/home.html">Inicio</a>
+                    <a href="#" class="active">Carrito (<span id="cartCount">0</span>)</a>
+                    <a href="../../client/orders/orders.html">Mis Pedidos</a>
+                    <button id="logoutBtn" class="btn btn-secondary">Cerrar Sesión</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="margin-top: 2rem;">
+        <div id="emptyCart" class="text-center d-none">
+            <div class="card">
+                <div class="card-body">
+                    <h2>Tu carrito está vacío</h2>
+                    <p>Agrega algunos productos deliciosos para comenzar tu pedido</p>
+                    <a href="../home/home.html" class="btn btn-primary">Ir a Productos</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="cartContent" class="d-none">
+            <div class="grid grid-2">
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Productos en tu carrito</h2>
+                        </div>
+                        <div class="card-body" id="cartItems">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Resumen del Pedido</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="cart-total">
+                                <div class="cart-total-row">
+                                    <span>Subtotal:</span>
+                                    <span id="subtotal">$0.00</span>
+                                </div>
+                                <div class="cart-total-row">
+                                    <span>Envío:</span>
+                                    <span id="shipping">$500.00</span>
+                                </div>
+                                <div class="cart-total-row cart-total-final">
+                                    <span>Total:</span>
+                                    <span id="total">$0.00</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <button id="checkoutBtn" class="btn btn-success w-100 mb-2">
+                                    Proceder al Pago
+                                </button>
+                                <button id="clearCartBtn" class="btn btn-danger w-100 mb-2">
+                                    Vaciar Carrito
+                                </button>
+                                <a href="../home/home.html" class="btn btn-secondary w-100">
+                                    Continuar Comprando
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Checkout -->
+    <div id="checkoutModal" class="modal d-none">
+        <div class="modal-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Finalizar Compra</h2>
+                    <button id="closeCheckoutModal" class="close-modal">&times;</button>
+                </div>
+                <div class="card-body">
+                    <form id="checkoutForm">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="nombre" class="form-label">Nombre Completo *</label>
+                                <input type="text" id="nombre" class="form-control" required>
+                                <div id="nombreError" class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Correo Electrónico *</label>
+                                <input type="email" id="email" class="form-control" required>
+                                <div id="emailError" class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label for="telefono" class="form-label">Teléfono *</label>
+                                <input type="tel" id="telefono" class="form-control" required>
+                                <div id="telefonoError" class="invalid-feedback"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="metodoPago" class="form-label">Método de pago *</label>
+                                <select id="metodoPago" class="form-control" required>
+                                    <option value="efectivo">Efectivo</option>
+                                    <option value="tarjeta">Tarjeta</option>
+                                    <option value="transferencia">Transferencia</option>
+                                </select>
+                                <div id="metodoPagoError" class="invalid-feedback"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="direccion" class="form-label">Dirección</label>
+                            <input type="text" id="direccion" class="form-control" required>
+                            <div id="direccionError" class="invalid-feedback"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="notas" class="form-label">Notas (opcional)</label>
+                            <textarea id="notas" class="form-control" rows="3" placeholder="Indicaciones para la entrega..."></textarea>
+                        </div>
+                        <div class="text-right mt-3">
+                            <button type="button" id="cancelCheckoutBtn" class="btn btn-secondary">Cancelar</button>
+                            <button type="submit" id="confirmCheckoutBtn" class="btn btn-primary">Confirmar Pedido</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="cart.ts"></script>
+</body>
+</html>
